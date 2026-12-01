@@ -19,8 +19,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-zinc-200 dark:border-zinc-800/80 bg-white/90 dark:bg-[#050409]/90 backdrop-blur-xl z-10 pt-16 pb-12 px-4 sm:px-6 lg:px-8 transition-colors">
-      <div className="max-w-7xl mx-auto">
+    <footer className="relative border-t border-zinc-200 dark:border-zinc-800/80 bg-white/90 dark:bg-[#050409]/90 backdrop-blur-xl z-10 pt-16 pb-12 transition-colors">
+      <div className="md:pr-24 lg:pr-32 xl:pr-40 2xl:pr-48">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Grid */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-zinc-200 dark:border-zinc-800/60">
           {/* Identity */}
@@ -69,6 +70,7 @@ export default function Footer() {
             <span>Ascend to Orbit</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
+        </div>
         </div>
       </div>
     </footer>

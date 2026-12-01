@@ -30,8 +30,9 @@ export default function Navbar({ onOpenTerminal, theme, onToggleTheme }) {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand / Logo */}
+      <div className="md:pr-24 lg:pr-32 xl:pr-40 2xl:pr-48">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          {/* Brand / Logo */}
         <a
           href="#"
           className="group flex items-center gap-3 transition-transform duration-300 hover:scale-105"
@@ -58,7 +59,7 @@ export default function Navbar({ onOpenTerminal, theme, onToggleTheme }) {
             <a
               key={link.name}
               href={link.href}
-              className="px-4 py-1.5 text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-amber-500/10 rounded-full transition-all duration-200"
+              className="px-2.5 xl:px-4 py-1.5 text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-amber-500/10 rounded-full transition-all duration-200"
             >
               {link.name}
             </a>
@@ -224,6 +225,7 @@ export default function Navbar({ onOpenTerminal, theme, onToggleTheme }) {
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
+        </div>
         </div>
       </div>
 

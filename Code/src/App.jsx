@@ -54,8 +54,8 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
 
-      {/* Page Sections */}
-      <main className="relative z-10">
+      {/* Page Sections (shifted left with right clearance for the celestial chain rail) */}
+      <main className="relative z-10 md:pr-24 lg:pr-32 xl:pr-40 2xl:pr-48">
         <Hero onOpenTerminal={() => setTerminalOpen(true)} />
         <AboutSection />
         <ExperienceSection />
