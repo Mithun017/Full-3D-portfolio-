@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Award, Compass } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+
+const AsciiPortrait = lazy(() => import('./AsciiPortrait'));
 
 export default function AboutSection() {
   const { profile } = portfolioData;
@@ -13,7 +15,8 @@ export default function AboutSection() {
         <div className="h-px flex-1 bg-gradient-to-r from-amber-500/40 dark:from-amber-500/30 to-transparent"></div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      {/* Row 1: Editorial Identity Bio + Interactive Living ASCII Portrait */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Column: Heading and Editorial Narrative */}
         <div className="lg:col-span-7">
           <h2 className="font-display font-black text-3xl sm:text-5xl text-zinc-900 dark:text-white mb-6 uppercase tracking-tight">
@@ -32,14 +35,32 @@ export default function AboutSection() {
               {profile.experienceHighlights}
             </p>
           </div>
+        </div>
 
-          {/* Core Interests Grid */}
-          <div className="mt-8">
-            <h3 className="font-mono text-xs text-amber-700 dark:text-amber-400/90 tracking-widest uppercase mb-4 flex items-center gap-2">
+        {/* Right Column: Interactive Living ASCII Portrait */}
+        <div className="lg:col-span-5">
+          <Suspense
+            fallback={
+              <div className="h-[420px] sm:h-[460px] rounded-2xl bg-[#030306] border border-amber-500/30 flex items-center justify-center font-mono text-xs text-amber-400/70">
+                INITIALIZING_ASCII_MESH...
+              </div>
+            }
+          >
+            <AsciiPortrait />
+          </Suspense>
+        </div>
+      </div>
+
+      {/* Row 2: Core Exploration Vectors + Leadership & Recognition */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mt-12">
+        {/* Left Column: Core Interests Grid */}
+        <div className="lg:col-span-5">
+          <div className="glass-panel p-6 rounded-2xl shadow-lg dark:shadow-black/50">
+            <h3 className="font-mono text-xs text-amber-700 dark:text-amber-400/90 tracking-widest uppercase mb-5 flex items-center gap-2 pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
               <Compass className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Core Exploration Vectors</span>
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
               {profile.coreInterests.map((interest, i) => (
                 <div
                   key={i}
@@ -54,7 +75,7 @@ export default function AboutSection() {
         </div>
 
         {/* Right Column: Leadership & Honors Card Deck */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-7">
           <div className="glass-panel p-6 rounded-2xl shadow-lg dark:shadow-black/50">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800/80 mb-5">
               <div className="flex items-center gap-2.5">
@@ -68,13 +89,13 @@ export default function AboutSection() {
               </span>
             </div>
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {profile.leadership.map((item, idx) => (
                 <div
                   key={idx}
                   className="p-3.5 rounded-xl bg-white/70 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800/60 hover:border-amber-500/40 transition-all duration-300 shadow-sm dark:shadow-none"
                 >
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="font-semibold text-xs text-amber-700 dark:text-amber-300">
                       {item.title}
                     </span>
@@ -87,26 +108,6 @@ export default function AboutSection() {
                   </p>
                 </div>
               ))}
-            </div>
-
-            {/* Solare Dynamic Type Tester / Interactive Accent */}
-            <div className="mt-6 pt-5 border-t border-zinc-200 dark:border-zinc-800/80">
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-500 uppercase tracking-wider">
-                  Solare Dynamic Weight
-                </span>
-                <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400">
-                  VARIABLE CUT // 900
-                </span>
-              </div>
-              <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-transparent border border-zinc-200 dark:border-zinc-800 text-center">
-                <div className="font-display font-black text-2xl tracking-widest text-zinc-900 dark:text-zinc-200">
-                  M I T H U N
-                </div>
-                <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-500 mt-1">
-                  SRI ESHWAR COLLEGE OF ENGINEERING
-                </div>
-              </div>
             </div>
           </div>
         </div>
