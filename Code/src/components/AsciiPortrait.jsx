@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { RotateCcw, Maximize2, Minimize2, Eye, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { Eye, Sparkles } from 'lucide-react';
 import PORTRAIT_DATA from '../data/portraitData.json';
 
 function AsciiCanvas({ fullscreen = false, replayKey = 0 }) {
@@ -1044,114 +1044,34 @@ function AsciiCanvas({ fullscreen = false, replayKey = 0 }) {
 }
 
 export default function AsciiPortrait() {
-  const [replayKey, setReplayKey] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    if (!isFullscreen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setIsFullscreen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isFullscreen]);
-
   return (
-    <>
-      {/* Inline Identity Portrait Card */}
-      <div className="relative rounded-2xl overflow-hidden bg-[#030306] border border-amber-500/30 shadow-[0_0_35px_rgba(245,158,11,0.12)] group h-[420px] sm:h-[460px] flex flex-col">
-        {/* Top Biometric HUD Overlay */}
-        <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
-            <span className="font-mono text-[10px] tracking-widest text-zinc-200 uppercase">
-              LIVING_ASCII_PORTRAIT // 240×100
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 pointer-events-auto">
-            <button
-              onClick={() => setReplayKey((k) => k + 1)}
-              className="p-1.5 rounded-lg bg-zinc-900/80 hover:bg-amber-500/20 border border-zinc-700/70 hover:border-amber-400/60 text-zinc-300 hover:text-amber-300 transition-all cursor-pointer"
-              title="Replay ASCII Materialization"
-              aria-label="Replay ASCII Materialization"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => setIsFullscreen(true)}
-              className="p-1.5 rounded-lg bg-zinc-900/80 hover:bg-amber-500/20 border border-zinc-700/70 hover:border-amber-400/60 text-zinc-300 hover:text-amber-300 transition-all cursor-pointer"
-              title="Expand Fullscreen Interactive Portrait"
-              aria-label="Expand Fullscreen Portrait"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Live ASCII Simulation Canvas */}
-        <div className="flex-1 w-full h-full cursor-crosshair">
-          <AsciiCanvas fullscreen={false} replayKey={replayKey} />
-        </div>
-
-        {/* Bottom Subtle Interactive Telemetry Footer */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-2.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
-          <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
-            <Eye className="w-3 h-3 text-amber-400" />
-            <span>GAZE TRACKING &bull; HOVER TO RIPPLE</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-400/90">
-            <Sparkles className="w-3 h-3" />
-            <span>MITHUN M</span>
-          </div>
+    <div className="relative rounded-2xl overflow-hidden bg-[#030306] border border-amber-500/30 shadow-[0_0_35px_rgba(245,158,11,0.12)] group h-[420px] sm:h-[460px] flex flex-col">
+      {/* Top Header Overlay */}
+      <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+          <span className="font-mono text-[10px] tracking-widest text-zinc-200">
+            ASCII Portfolio
+          </span>
         </div>
       </div>
 
-      {/* Fullscreen Immersive Experience Modal */}
-      {isFullscreen && (
-        <div
-          className="fixed inset-0 z-[120] bg-black flex flex-col"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mithun M Living ASCII Portrait Fullscreen"
-        >
-          {/* Floating Controls Bar */}
-          <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
-            <div className="px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-amber-500/30 backdrop-blur-md flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="font-mono text-[11px] text-zinc-200 tracking-wider uppercase">
-                MITHUN M // LIVING NEURAL ASCII PORTRAIT (6,011 NODES)
-              </span>
-            </div>
+      {/* Live ASCII Simulation Canvas */}
+      <div className="flex-1 w-full h-full cursor-crosshair">
+        <AsciiCanvas fullscreen={false} />
+      </div>
 
-            <div className="flex items-center gap-2 pointer-events-auto">
-              <button
-                onClick={() => setReplayKey((k) => k + 1)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/85 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-xs font-mono text-zinc-200 hover:text-amber-300 transition-all cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Replay</span>
-              </button>
-              <button
-                onClick={() => setIsFullscreen(false)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/85 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-xs font-mono text-zinc-200 hover:text-amber-300 transition-all cursor-pointer"
-              >
-                <Minimize2 className="w-3.5 h-3.5" />
-                <span>Close (ESC)</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="flex-1 w-full h-full cursor-crosshair">
-            <AsciiCanvas fullscreen={true} replayKey={replayKey} />
-          </div>
+      {/* Bottom Subtle Interactive Telemetry Footer */}
+      <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-2.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
+        <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
+          <Eye className="w-3 h-3 text-amber-400" />
+          <span>HOVER TO RIPPLE</span>
         </div>
-      )}
-    </>
+        <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-400/90">
+          <Sparkles className="w-3 h-3" />
+          <span>MITHUN M</span>
+        </div>
+      </div>
+    </div>
   );
 }
